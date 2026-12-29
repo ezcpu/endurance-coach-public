@@ -18,3 +18,7 @@ Open http://localhost:3000. To run it with Docker instead, use `docker compose u
 Run the tests with `npm test`.
 
 This is a personal project and is not affiliated with Garmin or Google. Its output is not medical advice.
+
+## License
+
+[MIT](LICENSE). The bundled Instrument Sans font has its own license, in [public/fonts/OFL.txt](public/fonts/OFL.txt).
