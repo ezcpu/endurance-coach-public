@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfDate": "2026-01-01",
+  "syncedAt": null,
+  "source": "template",
+  "athlete": {
+    "device": "Garmin Connect",
+    "goals": []
+  },
+  "trainingStatus": {
+    "status": "MAINTAINING",
+    "atl": null,
+    "ctl": null,
+    "acwr": null,
+    "acwrStatus": null,
+    "optimalCtlRange": {
+      "min": 200,
+      "max": 380
+    },
+    "sources": {
+      "atl": "baseline",
+      "ctl": "baseline",
+      "acwr": "baseline",
+      "status": "watch_manual"
+    }
+  },
+  "loadBalance": {
+    "aerobicLow": 0,
+    "aerobicHigh": 0,
+    "anaerobic": 0,
+    "focus": "BALANCED",
+    "hrZoneMinutes": null,
+    "hrZonePct": null,
+    "source": "baseline"
+  },
+  "fitness": {
+    "runningVo2Max": null,
+    "cyclingVo2Max": null,
+    "racePredictions": {
+      "5k": null,
+      "10k": null,
+      "halfMarathon": null,
+      "marathon": null
+    },
+    "racePredictionsSource": "baseline"
+  },
+  "recovery": {
+    "date": null,
+    "hrvMs": null,
+    "hrvWeeklyAvgMs": null,
+    "hrvBaselineLow": null,
+    "hrvBaselineHigh": null,
+    "hrvStatus": null,
+    "sleepHours": null,
+    "sleepScore": null,
+    "sleepQuality": null,
+    "sleepStages": null,
+    "restingHrBpm": null,
+    "bodyBattery": null,
+    "stress": null,
+    "daily": null
+  },
+  "activities": [],
+  "workouts": [],
+  "baselines": {
+    "daysRecorded": 0,
+    "windowDays": 0
+  },
+  "hrZones": null
+}

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Coach" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e5e8df" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" id="meta-theme-color" />
+    <link rel="manifest" href="/manifest.json?v=1.16.14" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.16.14" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.16.14" />
+    <title>Endurance Coach</title>
+    <script src="/theme-init.js?v=1.16.14"></script>
+    <link rel="stylesheet" href="/styles.css?v=1.16.14" />
+    <link rel="stylesheet" href="/stride.css?v=1.16.14" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Standalone launch screen -->
+    <div id="launch-splash" class="launch-splash hidden" aria-hidden="true">
+      <div class="launch-splash-inner">
+        <img class="launch-splash-icon" src="/icon.svg?v=1.16.14" alt="" width="76" height="76" />
+        <div class="launch-splash-wordmark">Endurance Coach</div>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="topnav">
+      <div class="topnav-inner">
+        <div class="topbar-page-title">
+          <a href="#view-overview" class="brand mobile-brand" data-nav="overview">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 100 100" fill="none">
+                <path d="M27 23H77L72 37H22L27 23Z" fill="currentColor"></path>
+                <path d="M21 43H64L59 57H16L21 43Z" fill="var(--brand-volt)"></path>
+                <path d="M15 63H73L68 77H10L15 63Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="brand-name" style="display:inline;">Endurance Coach</span>
+          </a>
+          <button id="topbar-back" class="topbar-back" type="button" hidden></button>
+          <span id="topbar-page-label" class="desktop-page-label">Today</span>
+          <nav class="stride-top-nav" aria-label="Primary navigation">
+            <button type="button" class="stride-nav-link active" data-nav="overview">Today</button>
+            <button type="button" class="stride-nav-link" data-nav="training">Plan</button>
+            <button type="button" class="stride-nav-link" data-nav="activities">Activities</button>
+            <button type="button" class="stride-nav-link" data-nav="races">Races</button>
+            <button type="button" class="stride-nav-link" data-nav="coaching">Coach</button>
+          </nav>
+        </div>
+
+        <div class="nav-right">
+          <button id="topbar-history" class="icon-btn topbar-chat" type="button" data-toggle-history="true" aria-label="Chat history"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg></button>
+          <button id="topbar-new-chat" class="icon-btn topbar-chat" type="button" data-new-chat="true" aria-label="New chat" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+          <button id="btn-garmin-status" class="garmin-status-btn" type="button" title="Sync latest Garmin data">
+            <span id="garmin-dot" class="status-dot" aria-hidden="true"></span>
+            <span id="garmin-label" class="garmin-label-text">Checking Garmin…</span>
+            <svg class="garmin-sync-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path><path d="M21 3v5h-5"></path></svg>
+          </button>
+
+          <button id="btn-theme-toggle" class="icon-btn" type="button" aria-label="Switch theme" title="Toggle light / dark theme">
+            <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button id="btn-open-settings" class="icon-btn mobile-only-settings" type="button" aria-label="Settings" title="Settings &amp; Data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pull to refresh -->
+    <div id="ptr-indicator" class="ptr-indicator" aria-hidden="true">
+      <div class="ptr-pill">
+        <svg class="ptr-spinner" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+        </svg>
+        <span id="ptr-label">Pull to sync</span>
+      </div>
+    </div>
+
+    <!-- Offline pill -->
+    <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+      <span class="offline-dot" aria-hidden="true"></span>
+      <span>Offline · Showing cached data</span>
+    </div>
+
+    <!-- Status banner -->
+    <div class="status-banner-wrap">
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" aria-hidden="true">
+        <span id="status-banner-text"></span>
+        <button id="status-banner-close" class="btn btn-ghost btn-sm" type="button" aria-label="Dismiss notification">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <main id="main-content" class="app-main" tabindex="-1">
+      <!-- Overview -->
+      <section id="view-overview" class="view">
+        <section id="setup-card" class="setup-card" aria-labelledby="setup-title" hidden></section>
+        <div id="stride-today-root">
+          <div class="sv-loading" role="status">
+            <span>Loading your training data…</span>
+            <div class="skeleton" style="height:150px;" aria-hidden="true"></div>
+            <div class="skeleton" style="height:220px;" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plan -->
+      <section id="view-training" class="view hidden">
+        <div class="hero">
+          <div>
+                        <h1 class="hero-title">Plan</h1>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-add-workout="true">+ Add workout</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-open-coach="true">Review with Coach</button>
+          </div>
+          <div id="plan-subtabs" class="filter-tabs" role="tablist" aria-label="Plan section">
+            <button class="filter-tab active" id="plan-tab-btn-schedule" role="tab" aria-selected="true" aria-controls="plan-tab-schedule" data-plan-tab="schedule" type="button">Schedule</button>
+            <button class="filter-tab" id="plan-tab-btn-calendar" role="tab" aria-selected="false" aria-controls="plan-tab-calendar" tabindex="-1" data-plan-tab="calendar" type="button">Calendar</button>
+            <button class="filter-tab" id="plan-tab-btn-trends" role="tab" aria-selected="false" aria-controls="plan-tab-trends" tabindex="-1" data-plan-tab="trends" type="button">Trends</button>
+          </div>
+        </div>
+
+        <div id="plan-tab-schedule" class="plan-tab-panel" role="tabpanel" aria-labelledby="plan-tab-btn-schedule">
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">This Week’s Workouts</h2>
+              </div>
+              <span id="workout-progress-tag" class="tag tag-primary tabular">0 / 0 completed</span>
+            </div>
+            <div id="plan-week-strip" class="sv-week-stack plan-week-strip"></div>
+            <div class="panel">
+              <ul id="workout-list" class="workout-list"></ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Training Block Calendar -->
+        <div id="plan-tab-calendar" class="plan-tab-panel hidden" role="tabpanel" aria-labelledby="plan-tab-btn-calendar">
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-sub hidden" id="plan-adapted-summary"></p>
+              </div>
+              <div class="calendar-quick-jumps">
+                <button class="btn btn-ghost btn-sm" type="button" data-cal-jump="today">Today</button>
+                <span id="calendar-race-jumps" class="calendar-race-jumps"></span>
+                <div id="plan-overflow-wrap" class="plan-overflow-wrap hidden">
+                  <button id="btn-plan-overflow" class="icon-btn plan-overflow-btn" type="button" aria-label="Plan options" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                  <div id="plan-overflow-menu" class="plan-overflow-menu hidden" role="menu">
+                    <button id="btn-revert-plan" class="plan-overflow-item hidden" type="button" role="menuitem">Revert Plan</button>
+                    <button id="btn-reset-auto-plan" class="plan-overflow-item hidden" type="button" role="menuitem">Resume Auto-Plan</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <!-- Block Phases Overview Strip -->
+              <div id="block-phases-strip" class="block-phases-strip"></div>
+
+              <!-- Month Controls -->
+              <div class="calendar-toolbar">
+                <div class="calendar-month-meta">
+                  <h3 id="calendar-month-title" class="calendar-month-title">December 2026</h3>
+                  <span id="calendar-phase-tag" class="tag tag-primary">Base Building</span>
+                </div>
+                <div class="calendar-nav-btns">
+                  <button id="btn-cal-prev" class="icon-btn" type="button" aria-label="Previous month">‹</button>
+                  <button id="btn-cal-next" class="icon-btn" type="button" aria-label="Next month">›</button>
+                </div>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+              <div id="calendar-grid" class="calendar-grid"></div>
+              <div id="calendar-selected-day" class="calendar-selected-day"></div>
+
+              <div class="legend-row" style="margin-top: 14px;">
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--sport-run)"></span>Run</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--sport-bike)"></span>Ride</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--series-swim)"></span>Swim</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--series-other)"></span>Other</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--text-primary)"></span>Recovery</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--race)"></span>Race</span>
+                <span class="legend-item"><span class="legend-swatch is-planned"></span>Hollow = planned (tap to check off)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="plan-tab-trends" class="plan-tab-panel hidden" role="tabpanel" aria-labelledby="plan-tab-btn-trends">
+          <div id="training-load-detail" class="panel"></div>
+          <div id="training-balance-detail" class="panel"></div>
+
+          <div id="training-zones-panel" class="panel"></div>
+
+          <div id="training-progression-chart" class="panel"></div>
+        </div>
+      </section>
+
+      <!-- Activities -->
+      <section id="view-activities" class="view hidden">
+        <div class="hero">
+          <div>
+            <h1 class="hero-title">Activities</h1>
+          </div>
+          <div id="activity-sport-filter" class="filter-tabs" role="group" aria-label="Filter activities by sport">
+            <button class="filter-tab active" aria-pressed="true" data-sport="all" type="button">All</button>
+            <button class="filter-tab" aria-pressed="false" data-sport="running" type="button">Running</button>
+            <button class="filter-tab" aria-pressed="false" data-sport="cycling" type="button">Cycling</button>
+          </div>
+        </div>
+
+        <div id="activities-summaries" class="summary-strip"></div>
+        <div id="activities-full-feed" class="activity-feed"></div>
+      </section>
+
+      <!-- Activity detail (pushed full-screen view) -->
+      <section id="view-activity" class="view hidden">
+        <div id="activity-detail-mount" class="section-block"></div>
+      </section>
+
+      <!-- Races / Fitness -->
+      <section id="view-races" class="view hidden">
+        <div class="hero">
+          <div>
+            <h1 id="races-hero-title" class="hero-title">Races &amp; Predictions</h1>
+            <p id="races-hero-sub" class="section-sub hidden"></p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-open-race-form="new">+ Add race</button>
+            <button id="btn-races-coach" class="btn btn-secondary btn-sm" type="button" data-open-coach="true">Ask Coach</button>
+          </div>
+        </div>
+
+        <div id="races-view-stack" class="races-view-stack">
+          <div id="races-full-grid" class="race-grid"></div>
+          <div id="races-predictions-panel" class="panel"></div>
+        </div>
+      </section>
+
+      <!-- Race detail -->
+      <section id="view-race" class="view hidden">
+        <div id="race-detail-mount" class="section-block"></div>
+      </section>
+
+      <!-- Coach -->
+      <section id="view-coaching" class="view view-coaching hidden">
+        <div id="coaching-embedded-mount" class="coach-shell embedded"></div>
+      </section>
+    </main>
+
+    <!-- Mobile nav (5-tab flush OLED slanted Volt bar: Today · Plan · Activities · Races · Coach) -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-btn active" type="button" data-nav="overview" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5V15h4v5.5h5V11h2.500z" fill="currentColor"></path></svg>
+        <span>Today</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-nav="training">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16V20H4zM4 10h16M8.5 3v5M15.500 3v5" stroke="currentColor" stroke-width="2.2"></path></svg>
+        <span>Plan</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-nav="activities">
+        <svg width="17" height="15" viewBox="0 0 24 20" fill="none" aria-hidden="true"><polyline points="2 16 8 9 13 13 21 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"></polyline></svg>
+        <span>Activities</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-nav="races">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3v19" stroke="currentColor" stroke-width="2.2"></path><path d="M6 4h15v10H6z" stroke="currentColor" stroke-width="1.6"></path><path d="M6 4h5v5H6zM16 4h5v5h-5zM11 9h5v5h-5z" fill="currentColor"></path></svg>
+        <span>Races</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-nav="coaching">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c5.2 0 9 3.4 9 8s-3.800 8-9 8c-1.100 0-2.200-.2-3.2-.5L3.500 21l1.6-4.500C3.800 15 3 13.100 3 11c0-4.600 3.800-8 9-8z" fill="currentColor"></path></svg>
+        <span>Coach</span>
+      </button>
+    </nav>
+
+    <!-- Coach drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="coach-drawer" class="coach-drawer" aria-label="Ask Your Coach" aria-hidden="true" inert>
+      <div id="coach-drawer-mount" class="coach-shell"></div>
+    </aside>
+
+    <!-- Settings modal -->
+    <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
+      <div class="modal-card">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 id="settings-title" class="modal-title">Settings &amp; Data</h2>
+          <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <div class="settings-group" style="border-top: none; padding-top: 0;">
+          <div class="sv-settings-heading">Display</div>
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 500;">Appearance</div>
+              <div class="section-sub">Switch between dark and light mode</div>
+            </div>
+            <div class="filter-tabs" role="group" aria-label="Theme selection">
+              <button class="filter-tab" type="button" data-set-theme="dark">Dark</button>
+              <button class="filter-tab" type="button" data-set-theme="light">Light</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="sv-settings-heading">Sync &amp; Watch</div>
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 500;">Garmin Sync</div>
+              <div id="settings-garmin-sub" class="section-sub">Checking sync status…</div>
+            </div>
+            <button id="btn-sync-settings" class="btn btn-primary btn-sm" type="button">Sync now</button>
+          </div>
+          <div class="settings-row settings-row-stack">
+            <div style="font-weight: 500;">Monthly API Spend</div>
+            <div id="settings-gemini-sub" class="section-sub hidden">Checking Coach status…</div>
+            <div id="settings-usage-block" class="usage-meter hidden" aria-label="Monthly API spend">
+              <div class="usage-meter-head tabular">
+                <span id="settings-usage-meta"></span>
+                <span id="settings-usage-amount"></span>
+              </div>
+              <div id="settings-usage-track" class="usage-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="settings-usage-fill" class="usage-meter-fill" style="width: 0%"></div>
+              </div>
+              <div id="settings-usage-note" class="section-sub hidden"></div>
+            </div>
+          </div>
+          <div class="settings-row profile-row">
+            <div>
+              <label for="profile-mode" style="font-weight: 500; display: block;">What are you training for?</label>
+              <div class="section-sub">Optional. It decides how much the app coaches you. To train for a race, add it under Races.</div>
+            </div>
+            <select id="profile-mode" class="field">
+              <option value="">Not set</option>
+              <option value="track">Just tracking</option>
+              <option value="fitness">General fitness</option>
+              <option value="race">A race</option>
+            </select>
+          </div>
+          <fieldset class="profile-sports">
+            <legend>Sports you do</legend>
+            <label><input type="checkbox" name="profile-sport" value="running" /> Run</label>
+            <label><input type="checkbox" name="profile-sport" value="cycling" /> Ride</label>
+            <label><input type="checkbox" name="profile-sport" value="swimming" /> Swim</label>
+            <label><input type="checkbox" name="profile-sport" value="strength" /> Strength</label>
+            <label><input type="checkbox" name="profile-sport" value="walking" /> Walk or hike</label>
+          </fieldset>
+          <div class="settings-row profile-row">
+            <label for="profile-days" style="font-weight: 500;">Training days a week</label>
+            <select id="profile-days" class="field">
+              <option value="">App decides</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
+            </select>
+          </div>
+          <div class="settings-row profile-row">
+            <label for="profile-experience" style="font-weight: 500;">How long have you trained?</label>
+            <select id="profile-experience" class="field">
+              <option value="">Not set</option>
+              <option value="new">New to it</option>
+              <option value="some">Some time</option>
+              <option value="years">Years</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div>
+              <label for="watch-status-select" style="font-weight: 500; display: block;">Watch Training Status</label>
+              <div class="section-sub">For reference only. It doesn't change this app's advice</div>
+            </div>
+            <select id="watch-status-select" class="field">
+              <option value="UNPRODUCTIVE">Unproductive</option>
+              <option value="MAINTAINING">Maintaining</option>
+              <option value="PRODUCTIVE">Productive</option>
+              <option value="RECOVERY">Recovery</option>
+              <option value="PEAKING">Peaking</option>
+              <option value="DETRAINING">Detraining</option>
+              <option value="STRAINED">Strained</option>
+              <option value="OVERREACHING">Overreaching</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="settings-install-group" class="settings-group hidden">
+          <div class="install-tip-card">
+            <div class="install-tip-title">Install on Home Screen</div>
+            <div class="section-sub install-tip-sub">
+              Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong> for full-screen mode and alerts.
+            </div>
+          </div>
+        </div>
+
+        <div id="settings-push-group" class="settings-group">
+          <div class="sv-settings-heading">Coaching &amp; Alerts</div>
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 500;">Push Alerts</div>
+              <div id="settings-push-sub" class="section-sub">Checking support…</div>
+            </div>
+            <div class="push-actions">
+              <button id="btn-push-test" class="btn btn-secondary btn-sm hidden" type="button">Send test</button>
+              <button id="btn-push-toggle" class="btn btn-secondary btn-sm" type="button">Enable alerts</button>
+            </div>
+          </div>
+          <div id="push-prefs-panel" class="push-prefs-panel hidden">
+            <label class="push-pref-row">
+              <span>Daily morning briefing</span>
+              <input id="push-morning-enabled" type="checkbox" checked />
+            </label>
+            <label class="push-pref-row">
+              <span>Morning briefing time</span>
+              <input id="push-morning-time" class="field push-time-input" type="time" value="07:30" />
+            </label>
+            <label class="push-pref-row">
+              <span>New Garmin activity alerts</span>
+              <input id="push-sync-alerts" type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label class="push-pref-row" style="margin-bottom: 12px;">
+            <div>
+              <div style="font-weight: 500; color: var(--text-primary);">Auto-Adjust Plan on Garmin Sync</div>
+              <div id="ai-sync-adjust-sub" class="section-sub">Let Coach adjust workouts on new activities or morning recovery (max 2×/day)</div>
+            </div>
+            <input id="ai-sync-adjust-toggle" type="checkbox" checked />
+          </label>
+          <label class="push-pref-row" style="margin-bottom: 12px;">
+            <div>
+              <div style="font-weight: 500; color: var(--text-primary);">Auto-Apply Coach Plan Updates</div>
+              <div class="section-sub">Apply Coach schedule changes immediately in chat (with Undo)</div>
+            </div>
+            <input id="coach-auto-apply-toggle" type="checkbox" checked />
+          </label>
+          <div>
+            <label for="coach-memory-input" style="font-weight: 500; display: block;">Coach Memory (Athlete Notes)</label>
+            <div class="section-sub" style="margin-bottom: 8px;">Shared with Coach in every chat (injuries, preferred days, HR zones).</div>
+            <textarea
+              id="coach-memory-input"
+              class="field"
+              rows="3"
+              maxlength="1000"
+              style="width: 100%; resize: vertical;"
+              placeholder="e.g., Indoor trainer Mon–Thu, outdoor runs Fri–Sun. Left calf gets tight on steep hills."
+            ></textarea>
+            <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+              <button id="btn-save-memory" class="btn btn-secondary btn-sm" type="button">Save notes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="sv-settings-heading">Data &amp; App</div>
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 500;">Export Backup</div>
+              <div class="section-sub">Download your current metrics and workout check-offs</div>
+            </div>
+            <button id="btn-export" class="btn btn-secondary btn-sm" type="button">Export backup</button>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 500;">Import Backup</div>
+              <div class="section-sub">Restore metrics and workouts from a saved backup file</div>
+            </div>
+            <label class="btn btn-secondary btn-sm" for="input-import">
+              Import backup
+              <input id="input-import" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-title">Reload Server Data</div>
+              <div class="section-sub">Replace local browser copy with the latest server data</div>
+            </div>
+            <button id="btn-reset-local" class="btn btn-secondary btn-sm" type="button">Reload data</button>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-title">App Version</div>
+              <div id="settings-app-version" class="section-sub tabular">v1.16.14 · Clear PWA cache &amp; reload</div>
+            </div>
+            <button id="btn-force-update-app" class="btn btn-secondary btn-sm" type="button">Refresh app</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity modal -->
+    <div id="activity-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title" aria-hidden="true">
+      <div class="modal-card">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 id="activity-modal-title" class="modal-title">Activity Details</h2>
+          <button id="btn-close-activity" class="icon-btn" type="button" aria-label="Close details">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div id="activity-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Chart tooltip -->
+    <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+    <script src="/fluid.js?v=1.16.14"></script>
+    <script src="/briefing.js?v=1.16.14"></script>
+    <script src="/app.js?v=1.16.14"></script>
+    <script src="/activityViz.js?v=1.16.14"></script>
+    <script src="/stride.js?v=1.16.14"></script>
+  </body>
+</html>

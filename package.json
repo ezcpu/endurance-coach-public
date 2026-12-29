@@ -1,0 +1,15 @@
+{
+  "name": "endurance-coach-dashboard",
+  "version": "1.16.14",
+  "private": true,
+  "description": "Endurance training load, recovery, and AI coaching PWA",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check:layout": "node scripts/check-layout.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

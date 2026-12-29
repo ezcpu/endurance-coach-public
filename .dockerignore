@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules
+.git
+.gitignore
+*.log
+.DS_Store
+Thumbs.db
+
+# Never bake runtime secrets (VAPID keys) or personal health/chat data into image layers
+data/*
+!data/snapshot.example.json
+screenshots/
+data-*/
+tests/
+IMPLEMENTATION_PLAN.md

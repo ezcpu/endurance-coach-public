@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "Endurance Coach",
+  "short_name": "Coach",
+  "description": "Hybrid running and cycling endurance training dashboard.",
+  "start_url": "/#overview",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png?v=1.16.14",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png?v=1.16.14",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png?v=1.16.14",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg?v=1.16.14",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "url": "/#overview"
+    },
+    {
+      "name": "Training Plan",
+      "short_name": "Plan",
+      "url": "/#training"
+    },
+    {
+      "name": "Ask Coach",
+      "short_name": "Coach",
+      "url": "/#coaching"
+    },
+    {
+      "name": "Activities",
+      "short_name": "Activities",
+      "url": "/#activities"
+    }
+  ]
+}
